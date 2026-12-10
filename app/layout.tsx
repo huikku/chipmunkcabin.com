@@ -1,27 +1,5 @@
 import type { Metadata } from 'next'
-import { Caveat, Fredoka, Nunito } from 'next/font/google'
 import './globals.css'
-
-const fredoka = Fredoka({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-display',
-  display: 'swap',
-})
-
-const nunito = Nunito({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-sans',
-  display: 'swap',
-})
-
-const caveat = Caveat({
-  subsets: ['latin'],
-  weight: ['600', '700'],
-  variable: '--font-hand',
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   title: 'Chipmunk Cabin — Cozy Vermont Storybook Goods',
@@ -40,8 +18,22 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fredoka.variable} ${nunito.variable} ${caveat.variable}`}
+      style={
+        {
+          '--font-display': "'Fredoka', system-ui, sans-serif",
+          '--font-sans': "'Nunito', system-ui, sans-serif",
+          '--font-hand': "'Caveat', cursive",
+        } as React.CSSProperties
+      }
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap"
+        />
+      </head>
       <body>{children}</body>
     </html>
   )
