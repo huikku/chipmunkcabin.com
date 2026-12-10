@@ -30,7 +30,7 @@ jobs:
       - name: Build static storefront
         run: npm run build
         env:
-          NEXT_PUBLIC_SITE_URL: https://chipmunk.alnrbt.com
+          NEXT_PUBLIC_SITE_URL: https://chipmunk-cabin.com
           NEXT_PUBLIC_API_BASE_URL: ${{ vars.NEXT_PUBLIC_API_BASE_URL }}
       - name: Setup Pages
         uses: actions/configure-pages@v5

@@ -11,7 +11,7 @@ export default function ContactPage() {
           Questions about an order, sizing, or a custom design idea for Maple and Nick? Send us a note and we will get back to you within two business days.
         </p>
         <p>
-          <strong>Email:</strong> hello@chipmunkcabin.com
+          <strong>Email:</strong> hello@chipmunk-cabin.com
         </p>
       </article>
     </StoreShell>
