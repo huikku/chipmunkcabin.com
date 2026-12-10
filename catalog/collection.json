@@ -1,0 +1,285 @@
+{
+  "slug": "vermont-launch-collection",
+  "season": "Vermont Launch Collection",
+  "edition": "Edition 01 · Vermont",
+  "title": "Cozy goods from Chipmunk Cabin.",
+  "blurb": "Garment-dyed tees, cozy crewnecks, Vermont mugs, embroidered beanies, dad caps, and patches inspired by Maple, Nick, and the real chipmunks who run our Vermont porch. Printed & embroidered to order by Printful.",
+  "products": [
+    {
+      "slug": "vermont-forager-heavyweight-tee",
+      "name": "Vermont Forager Heavyweight Tee",
+      "category": "Apparel",
+      "badge": "New",
+      "tagline": "Fiddleheads, wild ramps, chanterelles & acorns.",
+      "description": "Our bandana-wearing woodland forager carrying a wicker basket brimming with authentic Vermont treasures — coiled fiddleheads, wild ramps, golden chanterelles, and oak acorns. Printed via matte DTG on a super-soft, garment-dyed Comfort Colors 1717 tee in warm Ivory.",
+      "price_cents": 3400,
+      "color": { "name": "Ivory", "hex": "#FFF4D9" },
+      "size_label": "Size",
+      "size_note": "Relaxed garment-dyed unisex fit",
+      "sizes": ["S", "M", "L", "XL", "2XL"],
+      "printful_product_id": 586,
+      "blank_name": "Comfort Colors 1717",
+      "details": [
+        "Comfort Colors 1717 heavyweight garment-dyed tee (6.1 oz, 100% ring-spun US cotton)",
+        "Ivory colorway with 8.5\" center-chest matte DTG print",
+        "Pre-shrunk, relaxed vintage fit with soft-washed feel",
+        "Printed to order by Printful (ID 586), ships in 3–7 business days"
+      ],
+      "images": [
+        { "src": "/products/tee-vermont-forager.jpg", "alt": "Woman hiking a sunlit Vermont birch trail wearing the Ivory Vermont Forager Comfort Colors 1717 tee" },
+        { "src": "/artwork/17_vermont_forager.jpg", "alt": "Close-up of the Vermont Forager chipmunk basket illustration" }
+      ]
+    },
+    {
+      "slug": "vermont-state-park-shield-tee",
+      "name": "Vermont State Park Shield Tee",
+      "category": "Apparel",
+      "badge": "Bestseller",
+      "tagline": "Vintage Vermont trail-sign charm.",
+      "description": "Inspired by classic New England state park signage, featuring our porch chipmunk crest on a deep Blue Spruce garment-dyed Comfort Colors 1717 tee with a harmonious warm-cream print edge so the artwork pops crisply on dark pine cotton.",
+      "price_cents": 3400,
+      "color": { "name": "Blue Spruce", "hex": "#4C6151" },
+      "size_label": "Size",
+      "size_note": "Relaxed garment-dyed unisex fit",
+      "sizes": ["S", "M", "L", "XL", "2XL"],
+      "printful_product_id": 586,
+      "blank_name": "Comfort Colors 1717",
+      "details": [
+        "Comfort Colors 1717 heavyweight garment-dyed tee (6.1 oz, 100% ring-spun US cotton)",
+        "Blue Spruce colorway with warm-cream edge DTG center-chest print",
+        "Relaxed unisex fit — soft-washed for a lived-in Vermont cabin feel",
+        "Printed to order by Printful (ID 586), ships in 3–7 business days"
+      ],
+      "images": [
+        { "src": "/products/tee-state-park.jpg", "alt": "Woman reading a book in a weathered Vermont Adirondack chair wearing the Blue Spruce State Park Shield tee" },
+        { "src": "/artwork/13_vermont_state_park.jpg", "alt": "Close-up of the Chipmunk Cabin Vermont Est. 2024 State Park shield graphic" }
+      ]
+    },
+    {
+      "slug": "chipmunk-cabin-crew-crewneck",
+      "name": "Chipmunk Cabin Crew Crewneck",
+      "category": "Apparel",
+      "badge": "Fan Favorite",
+      "tagline": "Maple, Nick, Barnaby, Pippin & Clover.",
+      "description": "Meet the whole Vermont cast on a plush 10 oz garment-dyed Comfort Colors 1566 crewneck sweatshirt in washed Pepper charcoal — complete with Nick's signature ear nick, golden chanterelles, and acorns.",
+      "price_cents": 5400,
+      "color": { "name": "Pepper", "hex": "#514F4C" },
+      "size_label": "Size",
+      "size_note": "Cozy heavyweight unisex fit",
+      "sizes": ["S", "M", "L", "XL", "2XL"],
+      "printful_product_id": 839,
+      "blank_name": "Comfort Colors 1566",
+      "details": [
+        "Comfort Colors 1566 heavyweight garment-dyed crewneck (9.5–10 oz 80/20 ring-spun cotton fleece)",
+        "Washed Pepper charcoal with warm-cream DTG chest print",
+        "Rolled-forward shoulders and 1x1 rib collar, cuffs, and waistband",
+        "Printed to order by Printful (ID 839), ships in 3–7 business days"
+      ],
+      "images": [
+        { "src": "/products/crewneck-cabin-crew.jpg", "alt": "Woman sitting on a weathered cedar New England lake dock wearing the Pepper Chipmunk Cabin Crew crewneck" },
+        { "src": "/artwork/14_cabin_crew.jpg", "alt": "Close-up of the Chipmunk Cabin Crew field-guide lineup illustration" }
+      ]
+    },
+    {
+      "slug": "foraging-vermont-field-guide-tee",
+      "name": "Foraging Vermont Field Guide Tee",
+      "category": "Apparel",
+      "badge": "New",
+      "tagline": "A botanical field guide to Vermont's woods.",
+      "description": "A cozy naturalist's field guide featuring our acorn-holding chipmunk surrounded by labeled Vermont foraging favorites: Fiddleheads, Chanterelles, Wild Ramps, and Acorns. Printed on a soft Ivory Comfort Colors 1717 heavyweight tee.",
+      "price_cents": 3400,
+      "color": { "name": "Ivory", "hex": "#FFF4D9" },
+      "size_label": "Size",
+      "size_note": "Relaxed garment-dyed unisex fit",
+      "sizes": ["S", "M", "L", "XL", "2XL"],
+      "printful_product_id": 586,
+      "blank_name": "Comfort Colors 1717",
+      "details": [
+        "Comfort Colors 1717 heavyweight garment-dyed tee (6.1 oz, 100% ring-spun US cotton)",
+        "Ivory colorway with crisp botanical field-guide DTG print",
+        "Authentic Vermont flora: ostrich fern fiddleheads, golden chanterelles, wild ramps & oak acorns",
+        "Printed to order by Printful (ID 586), ships in 3–7 business days"
+      ],
+      "images": [
+        { "src": "/products/tee-foraging-guide.jpg", "alt": "Woman with morning coffee on a Vermont log cabin porch wearing the Ivory Foraging Vermont tee" },
+        { "src": "/artwork/18_foraging_vermont.jpg", "alt": "Close-up of the Foraging Vermont botanical field-guide artwork" }
+      ]
+    },
+    {
+      "slug": "booked-and-cozy-ceramic-mug",
+      "name": "Booked & Cozy Two-Tone Mug",
+      "category": "Mugs",
+      "badge": "Cozy Pick",
+      "tagline": "Good books, hot coffee, golden chanterelles.",
+      "description": "Our bespectacled bookworm chipmunk curled up on a stack of vintage novels beside golden Vermont chanterelles — printed via crisp dual-sided sublimation on Printful's glossy white ceramic mug with a rich Dark Green glazed interior and handle.",
+      "price_cents": 2200,
+      "color": { "name": "White / Dark Green", "hex": "#226653" },
+      "size_label": "Size",
+      "size_note": "Microwave & dishwasher safe",
+      "sizes": ["11 oz", "15 oz"],
+      "printful_product_id": 403,
+      "blank_name": "White Ceramic Mug with Color Inside",
+      "details": [
+        "Glossy white ceramic exterior with Dark Green (#226653) glazed interior, rim & handle",
+        "Dual-sided full-color sublimation print (visible for both left- and right-handed drinkers)",
+        "Lead- and BPA-free, dishwasher and microwave safe",
+        "Printed to order by Printful (ID 403), ships in 3–7 business days"
+      ],
+      "images": [
+        { "src": "/products/mug-booked-cozy.jpg", "alt": "White and dark-green Booked & Cozy ceramic mug resting on a weathered Vermont Adirondack chair arm" },
+        { "src": "/artwork/11_booked_and_cozy.jpg", "alt": "Close-up of the Booked & Cozy chipmunk illustration" }
+      ]
+    },
+    {
+      "slug": "stay-cozy-and-wild-enamel-mug",
+      "name": "Stay Cozy & Wild Enamel Camp Mug",
+      "category": "Mugs",
+      "badge": "Après-Ski",
+      "tagline": "Built for fire pits, porches & trail mornings.",
+      "description": "Lightweight 12 oz glossy white enamel camp mug with a classic rolled silver stainless-steel rim, featuring our Stay Cozy & Wild chipmunk framed by daisies, bluebells, and golden Vermont chanterelles.",
+      "price_cents": 2400,
+      "color": { "name": "White / Silver Rim", "hex": "#F8F8F6" },
+      "size_label": "Size",
+      "size_note": "Hand-wash only · Not microwave safe",
+      "sizes": ["12 oz"],
+      "printful_product_id": 407,
+      "blank_name": "Enamel Mug (12 oz)",
+      "details": [
+        "Lightweight metal mug with glossy white enamel coating and rolled silver rim",
+        "12 oz capacity (3.14\" tall × 3.25\" diameter) — great for fire pits and camp mornings",
+        "Crisp sublimation print of our golden-chanterelle Stay Cozy & Wild illustration",
+        "Hand-wash only; printed to order by Printful (ID 407)"
+      ],
+      "images": [
+        { "src": "/products/mug-enamel-firepit.jpg", "alt": "Wool-gloved hands holding a steaming Stay Cozy & Wild white enamel camp mug by a snowy Vermont ski resort fire pit" },
+        { "src": "/artwork/04_stay_cozy_wild.jpg", "alt": "Close-up of the Stay Cozy & Wild golden chanterelle artwork" }
+      ]
+    },
+    {
+      "slug": "chipmunk-cabin-embroidered-beanie",
+      "name": "Chipmunk Cabin Embroidered Beanie",
+      "category": "Hats & Beanies",
+      "badge": "Winter Ready",
+      "tagline": "Stitched for snowy fire pits & chilly trails.",
+      "description": "Classic cuffed ribbed knit beanie (Yupoong 1501KC) in deep Vermont Spruce green, finished with our Chipmunk Cabin · VT crest directly embroidered onto the front cuff with dense satin stitching.",
+      "price_cents": 2800,
+      "color": { "name": "Spruce", "hex": "#005234" },
+      "size_label": "Size",
+      "size_note": "One size fits most (stretch rib knit)",
+      "sizes": ["One Size"],
+      "printful_product_id": 266,
+      "blank_name": "Yupoong 1501KC Cuffed Beanie",
+      "details": [
+        "Yupoong 1501KC 100% hypoallergenic turbo-spun acrylic cuffed knit beanie",
+        "Spruce green (#005234) dense rib knit built for crisp front-cuff direct embroidery",
+        "Tactile satin-stitched Chipmunk Cabin · VT crest right on the folded cuff",
+        "Embroidered to order by Printful (ID 266), ships in 3–7 business days"
+      ],
+      "images": [
+        { "src": "/products/beanie-spruce.jpg", "alt": "Smiling person by a snowy Vermont ski lodge fire pit wearing the Spruce green embroidered Chipmunk Cabin cuffed beanie" },
+        { "src": "/artwork/15_embroidered_crest.jpg", "alt": "Close-up of the Chipmunk Cabin VT embroidered crest design" }
+      ]
+    },
+    {
+      "slug": "chipmunk-cabin-embroidered-dad-cap",
+      "name": "Chipmunk Cabin Embroidered Dad Cap",
+      "category": "Hats & Beanies",
+      "badge": "Trail Favorite",
+      "tagline": "Low-profile twill for everyday woodland walks.",
+      "description": "Unstructured, broken-in 6-panel cotton twill dad cap (Yupoong 6245CM) in warm Khaki, featuring our Chipmunk Cabin · VT crest directly embroidered on the front crown with an antique brass buckle strap.",
+      "price_cents": 3000,
+      "color": { "name": "Khaki", "hex": "#B49771" },
+      "size_label": "Size",
+      "size_note": "Adjustable strap with antique buckle",
+      "sizes": ["One Size"],
+      "printful_product_id": 206,
+      "blank_name": "Yupoong 6245CM Classic Dad Hat",
+      "details": [
+        "Yupoong 6245CM 100% chino cotton twill unstructured low-profile dad cap",
+        "Warm Khaki (#B49771) with curved visor and antique brass buckle closure",
+        "Direct front-crown embroidery of the Chipmunk Cabin · VT chipmunk crest",
+        "Embroidered to order by Printful (ID 206), ships in 3–7 business days"
+      ],
+      "images": [
+        { "src": "/products/cap-dad-hat.jpg", "alt": "Hiker on a sunlit Vermont woodland trail wearing the Khaki embroidered Chipmunk Cabin dad cap" },
+        { "src": "/artwork/15_embroidered_crest.jpg", "alt": "Close-up of the Chipmunk Cabin VT embroidered crest design" }
+      ]
+    },
+    {
+      "slug": "chipmunk-cabin-embroidered-patch",
+      "name": "Chipmunk Cabin Embroidered Patch",
+      "category": "Patches & Stickers",
+      "badge": "New",
+      "tagline": "Iron-on or sew-on for packs, jackets & beanies.",
+      "description": "Tactile 4\" × 2.6\" oval Gunold embroidered twill patch with a thick dark-brown merrowed border — iron or stitch it onto your favorite flannel, canvas daypack, denim jacket, or knit hat.",
+      "price_cents": 1600,
+      "color": { "name": "White Twill / 6-Color Thread", "hex": "#FFFFFF" },
+      "size_label": "Shape",
+      "size_note": "Iron-on, sew-on, or pin-on backing",
+      "sizes": ["Oval 4\" × 2.6\"", "Circle 3\""],
+      "printful_product_id": 516,
+      "blank_name": "Gunold Embroidered Patches",
+      "details": [
+        "Durable cotton-polyester twill backing with dense satin-stitched merrowed edge",
+        "Heat-seal iron-on adhesive backing (can also be sewn or pinned onto gear)",
+        "Perfect for backpacks, flannel pockets, denim jackets, or knit beanies",
+        "Embroidered to order by Printful (ID 516), zero minimums"
+      ],
+      "images": [
+        { "src": "/products/patch-embroidered.jpg", "alt": "Hand holding the 4 by 2.6 inch oval embroidered Chipmunk Cabin VT patch at true palm-sized scale above a Vermont porch table with canvas pack and acorns" },
+        { "src": "/artwork/15_embroidered_crest.jpg", "alt": "Close-up of the Chipmunk Cabin VT embroidered crest design" }
+      ]
+    },
+    {
+      "slug": "woodland-vinyl-sticker-pack",
+      "name": "Woodland Vinyl Sticker Pack (5-Pack)",
+      "category": "Patches & Stickers",
+      "badge": "Giftable",
+      "tagline": "For water bottles, journals & peanut jars.",
+      "description": "Five thick, weatherproof matte vinyl die-cut stickers featuring our favorite Chipmunk Cabin illustrations — waterproof, scratch-resistant, and finished with a crisp white cottagecore border.",
+      "price_cents": 1400,
+      "color": { "name": "Matte Vinyl", "hex": "#FAF6EE" },
+      "size_label": "Pack",
+      "size_note": "5 die-cut weatherproof stickers",
+      "sizes": ["5-Pack"],
+      "printful_product_id": 358,
+      "blank_name": "Kiss-Cut Vinyl Stickers",
+      "details": [
+        "Set of 5 individual die-cut matte vinyl stickers (3\"–4\")",
+        "High-opacity waterproof & scratch-resistant finish",
+        "Peel-and-stick with crisp 3.2% white die-cut border",
+        "Printed to order by Printful (ID 358), ships in 3–7 business days"
+      ],
+      "images": [
+        { "src": "/products/sticker-pack.jpg", "alt": "Five Chipmunk Cabin cottagecore die-cut vinyl stickers fanned out on oak wood" },
+        { "src": "/brand/badge.png", "alt": "Chipmunk Cabin official illustrated badge" }
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "name": "Maple",
+      "role": "The Cabin Matriarch",
+      "bio": "Calm, bold, and first to the bowl every morning. Maple knows exactly where the best sunflower seeds are hidden.",
+      "photo": "/photos/raw_mug.jpg"
+    },
+    {
+      "name": "Nick",
+      "role": "The Ear-Nick Legend",
+      "bio": "Instantly recognizable by the tiny nick in his right ear. A fearless regular with unmatched cheek-packing speed.",
+      "photo": "/photos/raw_rock.jpg"
+    },
+    {
+      "name": "Barnaby",
+      "role": "Chief Peanut Inspector",
+      "bio": "Takes his quality-control duties seriously — inspects every shell twice before vanishing down the porch stairs.",
+      "photo": "/photos/raw_palm.jpg"
+    },
+    {
+      "name": "Pippin & Clover",
+      "role": "The Ladder Crew",
+      "bio": "Always testing the tiny wooden porch ladder and turning snack time into a miniature woodland circus.",
+      "photo": "/photos/raw_ladder.jpg"
+    }
+  ]
+}

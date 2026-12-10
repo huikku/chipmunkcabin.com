@@ -1,0 +1,24 @@
+{
+  "name": "chipmunkcabin-com",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chipmunk Cabin — Vermont Woodland E-Commerce Storefront (Printful + Stripe)",
+  "author": "John Huikku - Alienrobot LLC",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^14.2.28",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "typescript": "^5.8.3"
+  }
+}
