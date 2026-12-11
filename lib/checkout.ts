@@ -21,13 +21,15 @@ export type CheckoutResult =
 export async function startCheckout(
   collectionSlug: string,
   items: CheckoutItem[],
+  promoCode?: string,
 ): Promise<CheckoutResult> {
   if (!apiBaseUrl) {
     return {
       ok: false,
       reason: 'prototype',
-      message:
-        'Prototype preview — Stripe + Printful checkout connects as soon as we deploy the backend.',
+      message: promoCode
+        ? `Prototype preview — code "${promoCode.toUpperCase()}" will apply server-side Printful at-cost pricing + exact Stripe fee once checkout is deployed.`
+        : 'Prototype preview — Stripe + Printful checkout connects as soon as we deploy the backend.',
     }
   }
 
@@ -35,7 +37,11 @@ export async function startCheckout(
     const response = await fetch(apiBaseUrl + '/api/puke/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ drop: collectionSlug, items }),
+      body: JSON.stringify({
+        drop: collectionSlug,
+        items,
+        ...(promoCode ? { promo_code: promoCode.trim().toUpperCase() } : {}),
+      }),
     })
     const json = await response.json().catch(() => null)
     const url = json?.data?.url

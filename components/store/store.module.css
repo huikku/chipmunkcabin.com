@@ -1122,6 +1122,48 @@
   background: var(--bg-warm);
 }
 
+.promoRow {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.promoInput {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-strong);
+  background: #fffdf9;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.promoInput::placeholder {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.promoBtn {
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--pine);
+  background: var(--bg-card);
+  color: var(--pine);
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.promoBtn:hover {
+  background: var(--sage-soft);
+}
+
 .subtotal {
   display: flex;
   justify-content: space-between;

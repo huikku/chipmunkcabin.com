@@ -13,6 +13,8 @@ export default function CartDrawer() {
   const lines = useCart()
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
+  const [promoCode, setPromoCode] = useState('')
+  const [appliedCode, setAppliedCode] = useState<string | null>(null)
 
   useEffect(() => {
     if (!open) return
@@ -52,6 +54,7 @@ export default function CartDrawer() {
         size: line.size,
         qty: line.qty,
       })),
+      (appliedCode || promoCode).trim() || undefined,
     )
     if (result.ok) {
       window.location.assign(result.url)
@@ -148,6 +151,31 @@ export default function CartDrawer() {
 
         {rows.length > 0 && (
           <div className={styles.drawerFoot}>
+            <form
+              className={styles.promoRow}
+              onSubmit={(e) => {
+                e.preventDefault()
+                const cleaned = promoCode.trim().toUpperCase()
+                if (!cleaned) return
+                setAppliedCode(cleaned)
+                setNotice(`Coupon "${cleaned}" will be applied at checkout.`)
+              }}
+            >
+              <input
+                type="text"
+                value={promoCode}
+                onChange={(e) => {
+                  setPromoCode(e.target.value)
+                  if (appliedCode) setAppliedCode(null)
+                }}
+                placeholder="Coupon code"
+                aria-label="Coupon code"
+                className={styles.promoInput}
+              />
+              <button type="submit" className={styles.promoBtn}>
+                {appliedCode ? 'Applied' : 'Apply'}
+              </button>
+            </form>
             <div className={styles.subtotal}>
               <span>Subtotal</span>
               <span>{formatPrice(subtotal)}</span>
