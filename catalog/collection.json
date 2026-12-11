@@ -113,6 +113,7 @@
       "tagline": "Good books, hot coffee, golden chanterelles.",
       "description": "Our bespectacled bookworm chipmunk curled up on a stack of vintage novels beside golden Vermont chanterelles — printed via crisp dual-sided sublimation on Printful's glossy white ceramic mug with a rich Dark Green glazed interior and handle.",
       "price_cents": 2200,
+      "variant_prices_cents": { "11 oz": 2200, "15 oz": 2500 },
       "color": { "name": "White / Dark Green", "hex": "#226653" },
       "size_label": "Size",
       "size_note": "Microwave & dishwasher safe",
@@ -242,13 +243,13 @@
       "size_label": "Pack",
       "size_note": "5 die-cut weatherproof stickers",
       "sizes": ["5-Pack"],
-      "printful_product_id": 358,
-      "blank_name": "Kiss-Cut Vinyl Stickers",
+      "printful_product_id": 505,
+      "blank_name": "Kiss-Cut Sticker Sheet",
       "details": [
-        "Set of 5 individual die-cut matte vinyl stickers (3\"–4\")",
+        "Set of 5 individual die-cut matte vinyl stickers on a 5.83\" × 8.27\" kiss-cut sheet",
         "High-opacity waterproof & scratch-resistant finish",
         "Peel-and-stick with crisp 3.2% white die-cut border",
-        "Printed to order by Printful (ID 358), ships in 3–7 business days"
+        "Printed to order by Printful (ID 505), ships in 3–7 business days"
       ],
       "images": [
         { "src": "/products/sticker-pack.jpg", "alt": "Five Chipmunk Cabin cottagecore die-cut vinyl stickers fanned out on oak wood" },

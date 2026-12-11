@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { collection, formatPrice, type Product } from '@/lib/catalog'
+import { collection, formatPrice, priceForSize, type Product } from '@/lib/catalog'
 import { cart } from '@/lib/cart-store'
 import styles from './store.module.css'
 
@@ -10,6 +10,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
   const [size, setSize] = useState<string>(
     product.sizes.length === 1 ? product.sizes[0] : product.sizes[0],
   )
+  const activePriceCents = priceForSize(product, size)
 
   return (
     <div className={styles.pdpGrid}>
@@ -50,7 +51,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
           <h1 className={styles.pdpTitle}>{product.name}</h1>
         </div>
 
-        <div className={styles.pdpPrice}>{formatPrice(product.price_cents)}</div>
+        <div className={styles.pdpPrice}>{formatPrice(activePriceCents)}</div>
 
         <p className={styles.pdpDesc}>{product.description}</p>
 
@@ -84,7 +85,9 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                 }`}
                 onClick={() => setSize(s)}
               >
-                {s}
+                {product.variant_prices_cents && s in product.variant_prices_cents
+                  ? `${s} · ${formatPrice(product.variant_prices_cents[s])}`
+                  : s}
               </button>
             ))}
           </div>
@@ -102,7 +105,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
               })
             }
           >
-            Add to Basket — {formatPrice(product.price_cents)}
+            Add to Basket — {formatPrice(activePriceCents)}
           </button>
           <p className={styles.buyNote}>
             Printed to order by Printful · Ships in 3–7 business days · Free US shipping over $65

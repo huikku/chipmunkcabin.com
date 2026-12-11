@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { findProduct, formatPrice } from '@/lib/catalog'
+import { findProduct, formatPrice, priceForSize } from '@/lib/catalog'
 import { cart, useCart, useCartOpen } from '@/lib/cart-store'
 import { startCheckout } from '@/lib/checkout'
 import styles from './store.module.css'
@@ -35,7 +35,7 @@ export default function CartDrawer() {
   })
 
   const subtotal = rows.reduce(
-    (sum, r) => sum + r.product.price_cents * r.line.qty,
+    (sum, r) => sum + priceForSize(r.product, r.line.size) * r.line.qty,
     0,
   )
   const remaining = Math.max(0, FREE_SHIPPING_CENTS - subtotal)
@@ -140,7 +140,7 @@ export default function CartDrawer() {
                 </div>
               </div>
               <div className={styles.linePrice}>
-                {formatPrice(product.price_cents * line.qty)}
+                {formatPrice(priceForSize(product, line.size) * line.qty)}
               </div>
             </div>
           ))}

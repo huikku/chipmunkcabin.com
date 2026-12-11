@@ -13,6 +13,7 @@ export interface Product {
   tagline: string
   description: string
   price_cents: number
+  variant_prices_cents?: Record<string, number>
   color: { name: string; hex: string }
   size_label: string
   size_note: string
@@ -53,4 +54,20 @@ export function findProduct(slug: string): Product | null {
 
 export function formatPrice(cents: number): string {
   return '$' + (cents / 100).toFixed(cents % 100 === 0 ? 0 : 2)
+}
+
+export function priceForSize(product: Product, size?: string): number {
+  if (size && product.variant_prices_cents && size in product.variant_prices_cents) {
+    return product.variant_prices_cents[size]
+  }
+  return product.price_cents
+}
+
+export function formatCardPrice(product: Product): string {
+  if (!product.variant_prices_cents) return formatPrice(product.price_cents)
+  const vals = Object.values(product.variant_prices_cents)
+  if (!vals.length) return formatPrice(product.price_cents)
+  const min = Math.min(...vals)
+  const max = Math.max(...vals)
+  return min === max ? formatPrice(min) : `${formatPrice(min)}–${formatPrice(max)}`
 }

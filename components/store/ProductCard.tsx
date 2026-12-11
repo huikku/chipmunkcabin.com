@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { formatPrice, type Product } from '@/lib/catalog'
+import { formatCardPrice, type Product } from '@/lib/catalog'
 import styles from './store.module.css'
 
 export default function ProductCard({ product }: { product: Product }) {
@@ -27,7 +27,7 @@ export default function ProductCard({ product }: { product: Product }) {
 
         <div className={styles.cardFoot}>
           <span className={styles.cardPrice}>
-            {formatPrice(product.price_cents)}
+            {formatCardPrice(product)}
           </span>
           <span className={styles.cardColor}>
             <span
