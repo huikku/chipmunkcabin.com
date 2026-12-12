@@ -6,6 +6,31 @@
   "blurb": "Garment-dyed tees, cozy crewnecks, Vermont mugs, embroidered beanies, dad caps, and patches inspired by Maple, Nick, and the real chipmunks who run our Vermont porch. Printed & embroidered to order by Printful.",
   "products": [
     {
+      "slug": "chipmunk-cabin-classic-logo-tee",
+      "name": "Chipmunk Cabin Classic Logo Tee",
+      "category": "Apparel",
+      "badge": "Fan Favorite",
+      "tagline": "Our official Chipmunk Cabin log crest.",
+      "description": "The official Chipmunk Cabin emblem you see on the channel — our smiling porch chipmunk perched on a cedar log framed by Vermont pines and morning sky, printed cleanly at 8.5\" center-chest on a super-soft, garment-dyed Comfort Colors 1717 heavyweight tee in warm Ivory.",
+      "price_cents": 3400,
+      "color": { "name": "Ivory", "hex": "#FFF4D9" },
+      "size_label": "Size",
+      "size_note": "Relaxed garment-dyed unisex fit",
+      "sizes": ["S", "M", "L", "XL", "2XL"],
+      "printful_product_id": 586,
+      "blank_name": "Comfort Colors 1717",
+      "details": [
+        "Comfort Colors 1717 heavyweight garment-dyed tee (6.1 oz, 100% ring-spun US cotton)",
+        "Ivory colorway with crisp 8.5\" center-chest matte DTG print from our master vector crest",
+        "Pre-shrunk, relaxed vintage fit with soft-washed feel",
+        "Printed to order by Printful (ID 586), ships in 3–7 business days"
+      ],
+      "images": [
+        { "src": "/products/tee-classic-logo.jpg", "alt": "Woman on a sunlit Vermont cabin porch wearing the Ivory Chipmunk Cabin Classic Logo Comfort Colors 1717 tee" },
+        { "src": "/artwork/01_chipmunk_cabin_log.jpg", "alt": "Close-up of the official Chipmunk Cabin log crest illustration" }
+      ]
+    },
+    {
       "slug": "vermont-forager-heavyweight-tee",
       "name": "Vermont Forager Heavyweight Tee",
       "category": "Apparel",
