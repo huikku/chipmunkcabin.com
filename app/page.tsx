@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import ShopGrid from '@/components/store/ShopGrid'
 import SignupForm from '@/components/store/SignupForm'
+import SocialLinks from '@/components/store/SocialLinks'
 import { DottedPeanutTrail, WoodlandWave } from '@/components/store/StorybookDecor'
 import StoreShell from '@/components/store/StoreShell'
 import styles from '@/components/store/store.module.css'
@@ -163,8 +164,9 @@ export default function HomePage() {
               <p className={styles.sectionEyebrow}>The stars of the videos</p>
               <h2 className={styles.sectionTitle}>Meet the Cabin Crew</h2>
               <p className={styles.sectionSub}>
-                Came over from TikTok, YouTube Shorts, or Instagram? Say hi to the tiny neighbors who inspired every piece in the shop.
+                Came over from TikTok, YouTube Shorts, Instagram, or Facebook? Say hi to the tiny neighbors who inspired every piece in the shop.
               </p>
+              <SocialLinks variant="pills" />
             </div>
             <Link href="/about/" className={styles.secondaryBtn}>
               Read Our Story

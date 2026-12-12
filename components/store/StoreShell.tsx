@@ -4,6 +4,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { cart, useCart } from '@/lib/cart-store'
 import CartDrawer from './CartDrawer'
+import SocialLinks from './SocialLinks'
 import styles from './store.module.css'
 
 export default function StoreShell({ children }: { children: ReactNode }) {
@@ -35,6 +36,7 @@ export default function StoreShell({ children }: { children: ReactNode }) {
           </Link>
 
           <div className={styles.headerRight}>
+            <SocialLinks variant="header" />
             <button
               type="button"
               className={styles.cartButton}
@@ -70,9 +72,10 @@ export default function StoreShell({ children }: { children: ReactNode }) {
                   Chipmunk Cabin
                 </span>
               </div>
-              <p style={{ margin: 0, maxWidth: 320, fontSize: '0.9rem' }}>
+              <p style={{ margin: '0 0 16px', maxWidth: 320, fontSize: '0.9rem' }}>
                 Cozy woodland goods inspired by Maple, Nick, and the real chipmunks who visit our Vermont porch every morning.
               </p>
+              <SocialLinks variant="footer" />
             </div>
 
             <div>
@@ -81,9 +84,10 @@ export default function StoreShell({ children }: { children: ReactNode }) {
                 <li><Link href="/#shop">All Goods</Link></li>
                 <li><Link href="/#cast">Meet the Chipmunks</Link></li>
                 <li><Link href="/about/">Our Vermont Porch</Link></li>
-                <li><a href="https://www.youtube.com/@ChipmunkCabin" target="_blank" rel="noreferrer">YouTube Shorts</a></li>
                 <li><a href="https://www.tiktok.com/@chipmunkcabin" target="_blank" rel="noreferrer">TikTok</a></li>
+                <li><a href="https://www.youtube.com/@chipmunkcabin" target="_blank" rel="noreferrer">YouTube</a></li>
                 <li><a href="https://www.instagram.com/chipmunkcabin" target="_blank" rel="noreferrer">Instagram</a></li>
+                <li><a href="https://www.facebook.com/profile.php?id=61558145392295" target="_blank" rel="noreferrer">Facebook</a></li>
               </ul>
             </div>
 

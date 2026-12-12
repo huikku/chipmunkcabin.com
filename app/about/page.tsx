@@ -12,7 +12,7 @@ export default function AboutPage() {
           Chipmunk Cabin started with a handful of black oil sunflower seeds, a wooden porch step in Vermont, and a wireless microphone placed right beside the bowl. Before long, Maple, Nick (with the unmistakable little nick in his right ear), Barnaby, Pippin, and Clover became daily regulars.
         </p>
         <p>
-          Every clip you see on TikTok, YouTube Shorts, and Instagram is 100% real footage filmed on our porch — crisp crunching ASMR, tiny ladder climbs, and Olympic-level cheek stuffing.
+          Every clip you see on TikTok, YouTube Shorts, Instagram, and Facebook is 100% real footage filmed on our porch — crisp crunching ASMR, tiny ladder climbs, and Olympic-level cheek stuffing.
         </p>
         <h2>Why we opened the shop</h2>
         <p>
