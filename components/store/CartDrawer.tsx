@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import { trackEvent } from '@/lib/analytics'
 import { collection, findProduct, formatPrice, priceForSize } from '@/lib/catalog'
 import { cart, useCart, useCartOpen } from '@/lib/cart-store'
 import {
@@ -121,6 +122,12 @@ export default function CartDrawer() {
     if (checkoutItems.length === 0 || busy) return
     setBusy(true)
     setNotice(null)
+    trackEvent({
+      event: 'checkout_start',
+      slug: checkoutItems.map((i) => i.product).join(','),
+      quantity: checkoutItems.reduce((sum, i) => sum + i.qty, 0),
+      price_cents: preview ? preview.total_cents : retailSubtotal,
+    })
     try {
       const codeToSend = appliedCode || promoCode.trim().toUpperCase() || undefined
       const result = await startCheckout(collection.slug, checkoutItems, codeToSend)

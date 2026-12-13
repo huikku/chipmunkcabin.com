@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
+import AnalyticsTracker from '@/components/store/AnalyticsTracker'
 import './globals.css'
+
+const CF_WEB_ANALYTICS_TOKEN = process.env.NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN || ''
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://chipmunk-cabin.com'),
@@ -64,7 +67,17 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <AnalyticsTracker />
+        {children}
+        {CF_WEB_ANALYTICS_TOKEN ? (
+          <script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: CF_WEB_ANALYTICS_TOKEN })}
+          />
+        ) : null}
+      </body>
     </html>
   )
 }

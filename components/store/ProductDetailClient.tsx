@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { trackEvent } from '@/lib/analytics'
 import { collection, formatPrice, priceForSize, type Product } from '@/lib/catalog'
 import { cart } from '@/lib/cart-store'
 import styles from './store.module.css'
@@ -11,6 +12,15 @@ export default function ProductDetailClient({ product }: { product: Product }) {
     product.sizes.length === 1 ? product.sizes[0] : product.sizes[0],
   )
   const activePriceCents = priceForSize(product, size)
+
+  useEffect(() => {
+    trackEvent({
+      event: 'product_view',
+      slug: product.slug,
+      name: product.name,
+      price_cents: product.price_cents,
+    })
+  }, [product.slug, product.name, product.price_cents])
 
   return (
     <div className={styles.pdpGrid}>
@@ -97,13 +107,21 @@ export default function ProductDetailClient({ product }: { product: Product }) {
           <button
             type="button"
             className={styles.buyButton}
-            onClick={() =>
+            onClick={() => {
+              trackEvent({
+                event: 'add_to_cart',
+                slug: product.slug,
+                name: product.name,
+                size,
+                quantity: 1,
+                price_cents: activePriceCents,
+              })
               cart.add({
                 collection: collection.slug,
                 slug: product.slug,
                 size,
               })
-            }
+            }}
           >
             Add to Basket — {formatPrice(activePriceCents)}
           </button>
