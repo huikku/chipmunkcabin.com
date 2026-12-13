@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/checkout/'],
+      disallow: ['/checkout/', '/printfiles/'],
     },
     sitemap: 'https://chipmunk-cabin.com/sitemap.xml',
   }
