@@ -7,9 +7,46 @@ import StoreShell from '@/components/store/StoreShell'
 import styles from '@/components/store/store.module.css'
 import { collection } from '@/lib/catalog'
 
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://chipmunk-cabin.com/#organization',
+      name: 'Chipmunk Cabin',
+      url: 'https://chipmunk-cabin.com/',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://chipmunk-cabin.com/brand/badge.png',
+      },
+      sameAs: [
+        'https://www.tiktok.com/@chipmunkcabin',
+        'https://www.youtube.com/@chipmunkcabin',
+        'https://www.instagram.com/chipmunkcabin',
+        'https://www.facebook.com/profile.php?id=61558145392295',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://chipmunk-cabin.com/#website',
+      url: 'https://chipmunk-cabin.com/',
+      name: 'Chipmunk Cabin',
+      description:
+        'Cozy Vermont woodland apparel, mugs, hats, patches, and stickers inspired by the real chipmunks of Chipmunk Cabin.',
+      publisher: {
+        '@id': 'https://chipmunk-cabin.com/#organization',
+      },
+    },
+  ],
+}
+
 export default function HomePage() {
   return (
     <StoreShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
+      />
       {/* Storybook Hero */}
       <section className={styles.hero}>
         <div className={styles.container}>

@@ -2,9 +2,39 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Chipmunk Cabin — Cozy Vermont Storybook Goods',
+  metadataBase: new URL('https://chipmunk-cabin.com'),
+  title: {
+    default: 'Chipmunk Cabin — Cozy Vermont Storybook Goods',
+    template: '%s | Chipmunk Cabin',
+  },
   description:
-    'Playful cottagecore mugs, soft tees, cozy crewnecks, totes, and woodland stickers inspired by Maple, Nick, and our Vermont porch chipmunks.',
+    'Playful cottagecore mugs, garment-dyed tees, cozy crewnecks, embroidered hats, totes, and woodland stickers inspired by Maple, Nick, and our Vermont porch chipmunks.',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    siteName: 'Chipmunk Cabin',
+    url: 'https://chipmunk-cabin.com/',
+    title: 'Chipmunk Cabin — Cozy Vermont Storybook Goods',
+    description:
+      'Playful cottagecore mugs, garment-dyed tees, cozy crewnecks, embroidered hats, totes, and woodland stickers inspired by Maple, Nick, and our Vermont porch chipmunks.',
+    images: [
+      {
+        url: '/storybook/cabin-panorama.jpg',
+        width: 1344,
+        height: 756,
+        alt: 'Watercolor storybook illustration of the Vermont Chipmunk Cabin porch with chipmunks scampering along the railing',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Chipmunk Cabin — Cozy Vermont Storybook Goods',
+    description:
+      'Playful cottagecore mugs, garment-dyed tees, cozy crewnecks, embroidered hats, totes, and woodland stickers inspired by our Vermont porch chipmunks.',
+    images: ['/storybook/cabin-panorama.jpg'],
+  },
   icons: {
     icon: '/brand/badge.png',
   },
