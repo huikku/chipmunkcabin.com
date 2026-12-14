@@ -4,8 +4,12 @@ import { useEffect, useState, useCallback } from 'react'
 import Link from 'next/link'
 
 const API_BASE =
+  process.env.NEXT_PUBLIC_API_BASE_URL ||
   process.env.NEXT_PUBLIC_API_BASE ||
   'https://puke-server-production.up.railway.app'
+
+const SUPABASE_URL = (process.env.NEXT_PUBLIC_SUPABASE_URL || '').replace(/\/$/, '')
+const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
 
 interface SummaryData {
   window_days: number
@@ -80,14 +84,51 @@ const fmtUsd = (cents: number) =>
     (cents || 0) / 100,
   )
 
+async function refreshSupabaseSession(): Promise<string | null> {
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return null
+  const refresh = window.localStorage.getItem('cc_sb_refresh')
+  if (!refresh) return null
+  try {
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: SUPABASE_ANON_KEY,
+      },
+      body: JSON.stringify({ refresh_token: refresh }),
+    })
+    if (!res.ok) return null
+    const j = await res.json()
+    if (j.access_token) {
+      window.localStorage.setItem('cc_admin_token', j.access_token)
+      if (j.refresh_token) window.localStorage.setItem('cc_sb_refresh', j.refresh_token)
+      if (j.user?.email) window.localStorage.setItem('cc_admin_email', j.user.email)
+      return j.access_token
+    }
+  } catch {
+    return null
+  }
+  return null
+}
+
 export default function ChipmunkDashboardPage() {
   const [token, setToken] = useState('')
+  const [signedInEmail, setSignedInEmail] = useState('')
   const [days, setDays] = useState(30)
   const [data, setData] = useState<SummaryData | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const loadSummary = useCallback(async (tok: string, windowDays: number) => {
+  // Account sign-in state (Email 6-digit code or password)
+  const [email, setEmail] = useState('jhuikku@gmail.com')
+  const [otpSent, setOtpSent] = useState(false)
+  const [otpCode, setOtpCode] = useState('')
+  const [password, setPassword] = useState('')
+  const [authMode, setAuthMode] = useState<'code' | 'password' | 'token'>('code')
+  const [authBusy, setAuthBusy] = useState(false)
+  const [authMsg, setAuthMsg] = useState<string | null>(null)
+
+  const loadSummary = useCallback(async (tok: string, windowDays: number, allowRefresh = true) => {
     if (!tok.trim()) return
     setLoading(true)
     setError(null)
@@ -96,6 +137,13 @@ export default function ChipmunkDashboardPage() {
         `${API_BASE}/api/puke/admin/chipmunk-summary?days=${windowDays}`,
         { headers: { Authorization: `Bearer ${tok.trim()}` } },
       )
+      if (res.status === 401 && allowRefresh) {
+        const fresh = await refreshSupabaseSession()
+        if (fresh) {
+          setToken(fresh)
+          return loadSummary(fresh, windowDays, false)
+        }
+      }
       const json = await res.json()
       if (!res.ok || !json.success) {
         setError(json.message || json.error || `HTTP ${res.status}`)
@@ -114,6 +162,8 @@ export default function ChipmunkDashboardPage() {
     const sp = new URLSearchParams(window.location.search)
     const fromUrl = sp.get('token')
     const saved = window.localStorage.getItem('cc_admin_token') || ''
+    const savedEmail = window.localStorage.getItem('cc_admin_email') || ''
+    if (savedEmail) setSignedInEmail(savedEmail)
     const initial = fromUrl || saved
     if (fromUrl) {
       window.localStorage.setItem('cc_admin_token', fromUrl)
@@ -125,7 +175,120 @@ export default function ChipmunkDashboardPage() {
     }
   }, [loadSummary])
 
-  function handleConnect(e: React.FormEvent) {
+  async function handleSendOtp(e: React.FormEvent) {
+    e.preventDefault()
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+      setError('Account sign-in is not configured on this build.')
+      return
+    }
+    setAuthBusy(true)
+    setError(null)
+    setAuthMsg(null)
+    try {
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/otp`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: SUPABASE_ANON_KEY,
+        },
+        body: JSON.stringify({
+          email: email.trim().toLowerCase(),
+          create_user: false,
+        }),
+      })
+      if (!res.ok) {
+        const j = await res.json().catch(() => ({}))
+        setError(j.msg || j.error_description || j.message || `Could not send code (${res.status})`)
+      } else {
+        setOtpSent(true)
+        setAuthMsg(`Sent a 6-digit sign-in code to ${email.trim().toLowerCase()}. Check your inbox!`)
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Network error')
+    } finally {
+      setAuthBusy(false)
+    }
+  }
+
+  async function handleVerifyOtp(e: React.FormEvent) {
+    e.preventDefault()
+    setAuthBusy(true)
+    setError(null)
+    try {
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/verify`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: SUPABASE_ANON_KEY,
+        },
+        body: JSON.stringify({
+          email: email.trim().toLowerCase(),
+          token: otpCode.trim(),
+          type: 'email',
+        }),
+      })
+      const j = await res.json().catch(() => ({}))
+      if (!res.ok || !j.access_token) {
+        setError(j.msg || j.error_description || j.message || 'Invalid or expired code.')
+      } else {
+        window.localStorage.setItem('cc_admin_token', j.access_token)
+        if (j.refresh_token) window.localStorage.setItem('cc_sb_refresh', j.refresh_token)
+        const acctEmail = j.user?.email || email.trim().toLowerCase()
+        window.localStorage.setItem('cc_admin_email', acctEmail)
+        setSignedInEmail(acctEmail)
+        setToken(j.access_token)
+        setOtpSent(false)
+        setOtpCode('')
+        loadSummary(j.access_token, days)
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Network error')
+    } finally {
+      setAuthBusy(false)
+    }
+  }
+
+  async function handlePasswordSignIn(e: React.FormEvent) {
+    e.preventDefault()
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+      setError('Account sign-in is not configured on this build.')
+      return
+    }
+    setAuthBusy(true)
+    setError(null)
+    try {
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: SUPABASE_ANON_KEY,
+        },
+        body: JSON.stringify({
+          email: email.trim().toLowerCase(),
+          password,
+        }),
+      })
+      const j = await res.json().catch(() => ({}))
+      if (!res.ok || !j.access_token) {
+        setError(j.msg || j.error_description || j.message || 'Invalid email or password.')
+      } else {
+        window.localStorage.setItem('cc_admin_token', j.access_token)
+        if (j.refresh_token) window.localStorage.setItem('cc_sb_refresh', j.refresh_token)
+        const acctEmail = j.user?.email || email.trim().toLowerCase()
+        window.localStorage.setItem('cc_admin_email', acctEmail)
+        setSignedInEmail(acctEmail)
+        setToken(j.access_token)
+        setPassword('')
+        loadSummary(j.access_token, days)
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Network error')
+    } finally {
+      setAuthBusy(false)
+    }
+  }
+
+  function handleTokenConnect(e: React.FormEvent) {
     e.preventDefault()
     const clean = token.trim()
     if (!clean) return
@@ -133,9 +296,43 @@ export default function ChipmunkDashboardPage() {
     loadSummary(clean, days)
   }
 
+  function handleSignOut() {
+    window.localStorage.removeItem('cc_admin_token')
+    window.localStorage.removeItem('cc_sb_refresh')
+    window.localStorage.removeItem('cc_admin_email')
+    setToken('')
+    setSignedInEmail('')
+    setData(null)
+    setError(null)
+    setAuthMsg(null)
+  }
+
   function handleWindowChange(d: number) {
     setDays(d)
     if (token.trim()) loadSummary(token, d)
+  }
+
+  const inputStyle: React.CSSProperties = {
+    width: '100%',
+    padding: '12px 14px',
+    borderRadius: 12,
+    border: '2px solid #d9c5a3',
+    fontSize: 15,
+    marginBottom: 12,
+    boxSizing: 'border-box',
+    background: '#fff',
+  }
+
+  const primaryBtnStyle: React.CSSProperties = {
+    width: '100%',
+    padding: '12px 16px',
+    borderRadius: 12,
+    border: 'none',
+    background: '#5b371e',
+    color: '#fffaf0',
+    fontWeight: 800,
+    fontSize: 15,
+    cursor: 'pointer',
   }
 
   return (
@@ -183,6 +380,26 @@ export default function ChipmunkDashboardPage() {
             >
               Chipmunk Cabin · Sales &amp; Funnel Dashboard
             </h1>
+            {signedInEmail && data && (
+              <p style={{ margin: '4px 0 0', fontSize: 13, color: '#7a573e' }}>
+                Signed in as <strong>{signedInEmail}</strong> ·{' '}
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: '#5b371e',
+                    textDecoration: 'underline',
+                    cursor: 'pointer',
+                    padding: 0,
+                    fontWeight: 700,
+                  }}
+                >
+                  Sign out
+                </button>
+              </p>
+            )}
           </div>
 
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
@@ -225,62 +442,167 @@ export default function ChipmunkDashboardPage() {
         </header>
 
         {!data && (
-          <form
-            onSubmit={handleConnect}
+          <div
             style={{
               background: '#fffaf0',
               border: '2px solid #e7d8be',
               borderRadius: 18,
               padding: 24,
-              maxWidth: 520,
+              maxWidth: 480,
               margin: '40px auto',
             }}
           >
-            <h2 style={{ margin: '0 0 8px', fontFamily: 'var(--font-display)' }}>
+            <h2 style={{ margin: '0 0 6px', fontFamily: 'var(--font-display)' }}>
               Sign in to Cabin Stats
             </h2>
-            <p style={{ margin: '0 0 16px', fontSize: 14, color: '#6b4f3a' }}>
-              Enter your Chipmunk Cabin / puke-server admin token (stored locally in
-              your browser).
+            <p style={{ margin: '0 0 18px', fontSize: 14, color: '#6b4f3a' }}>
+              Sign in once with your admin email (<strong>jhuikku@gmail.com</strong>) —
+              no token needed. Your browser stays signed in automatically.
             </p>
-            <input
-              type="password"
-              value={token}
-              onChange={(e) => setToken(e.target.value)}
-              placeholder="Admin token"
-              style={{
-                width: '100%',
-                padding: '12px 14px',
-                borderRadius: 12,
-                border: '2px solid #d9c5a3',
-                fontSize: 15,
-                marginBottom: 12,
-                boxSizing: 'border-box',
-              }}
-            />
-            <button
-              type="submit"
-              disabled={loading}
-              style={{
-                width: '100%',
-                padding: '12px 16px',
-                borderRadius: 12,
-                border: 'none',
-                background: '#5b371e',
-                color: '#fffaf0',
-                fontWeight: 800,
-                fontSize: 15,
-                cursor: 'pointer',
-              }}
-            >
-              {loading ? 'Loading…' : 'Open Dashboard'}
-            </button>
+
+            {authMode === 'code' && !otpSent && (
+              <form onSubmit={handleSendOtp}>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="jhuikku@gmail.com"
+                  required
+                  style={inputStyle}
+                />
+                <button type="submit" disabled={authBusy} style={primaryBtnStyle}>
+                  {authBusy ? 'Sending code…' : 'Email me a 6-digit sign-in code'}
+                </button>
+              </form>
+            )}
+
+            {authMode === 'code' && otpSent && (
+              <form onSubmit={handleVerifyOtp}>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  value={otpCode}
+                  onChange={(e) => setOtpCode(e.target.value)}
+                  placeholder="Enter 6-digit code from email"
+                  required
+                  autoFocus
+                  style={inputStyle}
+                />
+                <button type="submit" disabled={authBusy} style={primaryBtnStyle}>
+                  {authBusy ? 'Verifying…' : 'Verify & Open Dashboard'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOtpSent(false)
+                    setOtpCode('')
+                  }}
+                  style={{
+                    marginTop: 10,
+                    background: 'none',
+                    border: 'none',
+                    color: '#7a573e',
+                    textDecoration: 'underline',
+                    cursor: 'pointer',
+                    fontSize: 13,
+                  }}
+                >
+                  Use a different email or resend
+                </button>
+              </form>
+            )}
+
+            {authMode === 'password' && (
+              <form onSubmit={handlePasswordSignIn}>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="jhuikku@gmail.com"
+                  required
+                  style={inputStyle}
+                />
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Password"
+                  required
+                  style={inputStyle}
+                />
+                <button type="submit" disabled={authBusy} style={primaryBtnStyle}>
+                  {authBusy ? 'Signing in…' : 'Sign in'}
+                </button>
+              </form>
+            )}
+
+            {authMode === 'token' && (
+              <form onSubmit={handleTokenConnect}>
+                <input
+                  type="password"
+                  value={token}
+                  onChange={(e) => setToken(e.target.value)}
+                  placeholder="AGENT_ADMIN_TOKEN"
+                  required
+                  style={inputStyle}
+                />
+                <button type="submit" disabled={loading} style={primaryBtnStyle}>
+                  {loading ? 'Loading…' : 'Open with Token'}
+                </button>
+              </form>
+            )}
+
+            {authMsg && (
+              <p style={{ color: '#2f6f4e', marginTop: 12, fontWeight: 700, fontSize: 14 }}>
+                {authMsg}
+              </p>
+            )}
             {error && (
-              <p style={{ color: '#b42318', marginTop: 12, fontWeight: 700 }}>
+              <p style={{ color: '#b42318', marginTop: 12, fontWeight: 700, fontSize: 14 }}>
                 {error}
               </p>
             )}
-          </form>
+
+            <div
+              style={{
+                marginTop: 18,
+                paddingTop: 14,
+                borderTop: '1px solid #eadcc4',
+                display: 'flex',
+                gap: 14,
+                fontSize: 12,
+                color: '#7a573e',
+              }}
+            >
+              {authMode !== 'code' && (
+                <button
+                  type="button"
+                  onClick={() => { setAuthMode('code'); setError(null) }}
+                  style={{ background: 'none', border: 'none', color: '#5b371e', textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
+                >
+                  Email code
+                </button>
+              )}
+              {authMode !== 'password' && (
+                <button
+                  type="button"
+                  onClick={() => { setAuthMode('password'); setError(null) }}
+                  style={{ background: 'none', border: 'none', color: '#5b371e', textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
+                >
+                  Password
+                </button>
+              )}
+              {authMode !== 'token' && (
+                <button
+                  type="button"
+                  onClick={() => { setAuthMode('token'); setError(null) }}
+                  style={{ background: 'none', border: 'none', color: '#5b371e', textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
+                >
+                  Agent token
+                </button>
+              )}
+            </div>
+          </div>
         )}
 
         {data && (
